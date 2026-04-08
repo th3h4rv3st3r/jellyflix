@@ -1,0 +1,52 @@
+services:
+  media-backend:
+    build:
+      context: .
+      dockerfile: ./path/to/backend/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./path/to/library.db:/app/library.db:ro
+      - ./path/to/auth:/app/auth
+      - ./path/to/branding.json:/app/branding.json:ro
+      - ./path/to/movies:/media/movies:ro
+      - ./path/to/series:/media/series:ro
+    environment:
+      TZ: ${TZ}
+      LISTEN_ADDR: :8080
+      LIBRARY_DB_PATH: /app/library.db
+      AUTH_DB_PATH: /app/auth/auth.db
+      BRANDING_CONFIG_PATH: /app/branding.json
+      RUNTIME_MOVIES_ROOT: /media/movies
+      RUNTIME_SERIES_ROOT: /media/series
+      NATIVE_AUTH_TOKEN_KEY: ${NATIVE_AUTH_TOKEN_KEY}
+      NATIVE_AUTH_TOKEN_KEY_FILE: ${NATIVE_AUTH_TOKEN_KEY_FILE}
+      NATIVE_AUTH_TOKEN_TTL_HOURS: ${NATIVE_AUTH_TOKEN_TTL_HOURS}
+      PUBLISHED_SERVER_URL: ${PUBLISHED_SERVER_URL}
+      SERVER_NAME: ${SERVER_NAME}
+      SERVER_VERSION: ${SERVER_VERSION}
+      STARTUP_WIZARD_COMPLETED: 'true'
+      ALLOW_ANONYMOUS_SEGMENTS: 'false'
+
+  jellyflix-ingestion:
+    build:
+      context: ./jellyflix-ingestion
+      dockerfile: ./Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./path/to/movies:/media/movies
+      - ./path/to/series:/media/series
+      - ./path/to/ingestion-data:/data
+      - ./path/to/ingestion-config:/etc/jellyflix-ingestion:ro
+    environment:
+      TZ: ${TZ}
+      TMDB_API_TOKEN: ${TMDB_API_TOKEN}
+      TMDB_API_TOKEN_FILE: ${TMDB_API_TOKEN_FILE}
+      TMDB_API_KEY: ${TMDB_API_KEY}
+      TMDB_API_KEY_FILE: ${TMDB_API_KEY_FILE}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_API_KEY_FILE: ${OPENROUTER_API_KEY_FILE}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_API_KEY_FILE: ${GROQ_API_KEY_FILE}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_API_KEY_FILE: ${GEMINI_API_KEY_FILE}
+      AI_FIRST_PARSING: ${AI_FIRST_PARSING}

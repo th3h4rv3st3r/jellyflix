@@ -1,0 +1,26 @@
+# local env
+.env
+.env.local
+.env.*.local
+
+# local runtime config
+jellyflix-ingestion/config.yaml
+
+# build artifacts
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.tsbuildinfo
+
+# editor and local tooling
+.vscode/
+.idea/
+.qwen/
+*.log
+*.tar.gz
+*.zip

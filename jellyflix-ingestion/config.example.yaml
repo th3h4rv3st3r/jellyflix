@@ -1,0 +1,127 @@
+input_dirs:
+  - /path/to/movies/_incoming
+  - /path/to/series/_incoming
+
+movies_root: /path/to/movies/Movies
+series_root: /path/to/series/TV Shows
+
+library_db: /path/to/data/library.db
+cache_db: /path/to/data/tmdb_cache.db
+overrides_path: /path/to/config/overrides.yaml
+
+max_workers: 3
+min_score: 0.74
+
+keep_source: false
+normalize_streams: true
+
+preferred_audio_languages:
+  - pt-br
+  - pt
+  - en
+
+preferred_subtitle_languages:
+  - pt-br
+  - pt
+  - en
+
+dir_mode: 0o775
+file_mode: 0o664
+
+openrouter:
+  model: qwen/qwen3.6-plus:free
+  fallback_model: minimax/minimax-m2.5:free
+  timeout_seconds: 10
+  max_retries: 2
+
+groq:
+  models:
+    - llama-3.1-8b-instant
+    - llama-3.3-70b-versatile
+  timeout_seconds: 8
+  max_retries: 1
+
+gemini:
+  timeout_seconds: 15
+  max_retries: 2
+
+ffmpeg:
+  probe_timeout_seconds: 60
+  remux_timeout_seconds: 14400
+
+watcher:
+  stabilize_seconds: 3
+  poll_interval_seconds: 10
+
+refresh:
+  enabled: true
+  include_movies: false
+  interval_minutes: 30
+  max_jobs_per_run: 40
+  cooldown_minutes: 360
+
+delivery:
+  target_container: mp4
+  target_video_codec: h264
+  target_audio_codec: aac
+  video_crf: 22
+  video_preset: medium
+  video_tune: film
+  audio_bitrate: 160k
+  audio_channels: 2
+  max_size_growth_pct: 30
+  sd_max_height: 576
+  verify_published_assets: true
+  profiles:
+    anime_sd:
+      video_crf: 26
+      video_preset: medium
+      video_tune: animation
+      audio_bitrate: 128k
+      max_size_growth_pct: 35
+    anime_hd:
+      video_crf: 25
+      video_preset: medium
+      video_tune: animation
+      audio_bitrate: 128k
+      max_size_growth_pct: 35
+    series_sd:
+      video_crf: 24
+      video_preset: medium
+      audio_bitrate: 128k
+      max_size_growth_pct: 51
+    series_hd:
+      video_crf: 23
+      video_preset: medium
+      audio_bitrate: 160k
+      max_size_growth_pct: 35
+    movie_sd:
+      video_crf: 22
+      video_preset: fast
+      audio_bitrate: 160k
+      max_size_growth_pct: 18
+    movie_hd:
+      video_crf: 22
+      video_preset: fast
+      audio_bitrate: 192k
+      max_size_growth_pct: 18
+
+migration:
+  scan_roots:
+    - /path/to/movies/Movies
+    - /path/to/series/TV Shows
+  legacy_library_db: /path/to/legacy/library.db
+  legacy_movies_root: /path/to/movies/Movies
+  legacy_series_root: /path/to/series/TV Shows
+  max_parallel_jobs: 3
+  use_delivery_profiles: true
+  target_container: mp4
+  target_video_codec: h264
+  target_audio_codec: aac
+  video_crf: 21
+  video_preset: fast
+  video_tune: film
+  audio_bitrate: 160k
+  audio_channels: 2
+  keep_original: false
+  backup_root: /path/to/data/migration-backups

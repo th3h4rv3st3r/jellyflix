@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0b0b"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+
+    <linearGradient id="jMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff1a1a"/>
+      <stop offset="45%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#b1060f"/>
+    </linearGradient>
+
+    <linearGradient id="jFold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7a0008"/>
+      <stop offset="100%" stop-color="#d00010"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.35 0" result="redGlow"/>
+      <feBlend in="SourceGraphic" in2="redGlow" mode="screen"/>
+    </filter>
+
+    <clipPath id="circleClip">
+      <circle cx="512" cy="512" r="500"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="512" cy="512" r="500" fill="url(#bgShade)"/>
+
+  <g clip-path="url(#circleClip)">
+    <ellipse cx="512" cy="200" rx="250" ry="120" fill="#141414" opacity="0.35"/>
+
+    <g filter="url(#glow)">
+      <path d="
+        M 520 150
+        L 680 150
+        L 680 605
+        C 680 760, 575 838, 405 838
+        L 350 838
+        L 350 690
+        L 395 690
+        C 500 690, 520 645, 520 588
+        Z"
+        fill="url(#jMain)" filter="url(#shadow)"/>
+
+      <path d="
+        M 520 150
+        L 620 150
+        L 620 646
+        C 612 706, 585 756, 540 795
+        L 440 795
+        C 500 744, 520 680, 520 588
+        Z"
+        fill="#ff2030" opacity="0.92"/>
+
+      <path d="
+        M 520 150
+        L 620 150
+        L 620 646
+        C 612 706, 585 756, 540 795
+        L 500 795
+        C 545 744, 565 680, 565 588
+        L 565 150
+        Z"
+        fill="url(#jFold)" opacity="0.95"/>
+
+      <path d="
+        M 350 690
+        L 395 690
+        C 500 690, 520 645, 520 588
+        L 520 670
+        C 520 770, 436 838, 350 838
+        Z"
+        fill="#ff3340" opacity="0.88"/>
+
+      <path d="
+        M 520 150
+        L 548 150
+        L 548 588
+        C 548 667, 520 736, 470 790
+        L 440 790
+        C 491 728, 520 662, 520 588
+        Z"
+        fill="#ff6670" opacity="0.22"/>
+    </g>
+  </g>
+
+  <circle cx="512" cy="512" r="500" fill="none" stroke="#2a2a2a" stroke-width="4"/>
+</svg>
